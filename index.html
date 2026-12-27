@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ZamKazy AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#111c2e;border-bottom:1px solid #29374d}
+.logo{color:#e7bd68;font-size:22px;font-weight:bold}
+.tagline{color:#aab6c8;font-size:12px;margin-top:6px}
+main{max-width:850px;margin:auto;padding:20px}
+h2{font-size:23px;margin-bottom:8px}
+.muted{color:#aab6c8;font-size:14px;line-height:1.5}
+.panel{background:#152238;border:1px solid #293b56;border-radius:13px;padding:17px;margin:18px 0}
+label{display:block;font-size:14px;margin:15px 0 8px}
+textarea,select,input{width:100%;padding:13px;border:1px solid #394c68;border-radius:8px;background:#0d1829;color:white;font-size:15px}
+textarea{min-height:125px;resize:vertical}
+button{border:0;border-radius:8px;padding:13px 16px;font-size:14px;font-weight:bold;cursor:pointer}
+.primary{background:#e5b957;color:#101827;width:100%;margin-top:17px}
+.secondary{background:#263852;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{background:#1c2c43;border-radius:10px;padding:14px}
+.feature b{display:block;color:#e7bd68;margin-bottom:6px}
+#result{display:none}
+.scene{border-left:3px solid #e7bd68;padding:12px;margin:15px 0;background:#1c2c43;border-radius:5px}
+.scene h4{margin:0 0 8px}
+footer{text-align:center;color:#8290a5;padding:25px;font-size:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎬 ZAMKAZY AI STUDIO</div>
+  <div class="tagline">YOUR STORY. YOUR WORLD. YOUR MOVIE.</div>
+</header>
+
+<main>
+  <h2>Welcome to your movie studio.</h2>
+  <p class="muted">Transform your imagination into a complete film production plan.</p>
+
+  <section class="panel">
+    <h3>🎥 Create a new movie</h3>
+    <label for="idea">Describe your story idea</label>
+    <textarea id="idea" placeholder="Example: A young African inventor discovers a mysterious machine that could save his village..."></textarea>
+
+    <div class="grid">
+      <div>
+        <label for="format">Video format</label>
+        <select id="format">
+          <option value="9:16">Vertical — TikTok / Shorts</option>
+          <option value="16:9">Widescreen — YouTube Movies</option>
+        </select>
+      </div>
+      <div>
+        <label for="duration">Movie length</label>
+        <select id="duration">
+          <option value="30 seconds">30 seconds</option>
+          <option value="1 minute">1 minute</option>
+          <option value="3 minutes">3 minutes</option>
+          <option value="5 minutes">5 minutes</option>
+          <option value="10 minutes">10 minutes</option>
+          <option value="20 minutes">20 minutes</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="style">Visual style</label>
+    <select id="style">
+      <option>Cinematic realistic</option>
+      <option>Premium 3D animation</option>
+      <option>Superhero movie</option>
+      <option>African historical drama</option>
+      <option>Fantasy adventure</option>
+    </select>
+
+    <button class="primary" onclick="createPlan()">CREATE MY MOVIE PLAN →</button>
+    <p class="muted" style="text-align:center">Studio prototype · AI connection coming in a later stage</p>
+  </section>
+
+  <h3>Studio departments</h3>
+  <div class="grid">
+    <div class="feature"><b>📖 Story Writer</b><small>Develop original stories and scripts.</small></div>
+    <div class="feature"><b>👥 Character Studio</b><small>Design consistent movie characters.</small></div>
+    <div class="feature"><b>🎞 Scene Director</b><small>Organise scenes and camera directions.</small></div>
+    <div class="feature"><b>🎙 Voice Studio</b><small>Prepare dialogue and narration.</small></div>
+    <div class="feature"><b>🎵 Sound Studio</b><small>Plan music and sound effects.</small></div>
+    <div class="feature"><b>🎬 Video Production</b><small>Prepare the final movie workflow.</small></div>
+  </div>
+
+  <section class="panel" id="result">
+    <h3>🎬 Your production plan</h3>
+    <div id="output"></div>
+    <button class="secondary" onclick="copyPlan()">COPY PRODUCTION PLAN</button>
+  </section>
+</main>
+
+<footer>ZAMKAZY AI STUDIO © 2026<br>Where African Stories Come Alive.</footer>
+
+<script>
+let currentPlan = "";
+
+function createPlan(){
+  const idea=document.getElementById("idea").value.trim();
+  if(!idea){
+    alert("Please enter your story idea first.");
+    return;
+  }
+
+  const format=document.getElementById("format").value;
+  const duration=document.getElementById("duration").value;
+  const style=document.getElementById("style").value;
+
+  const scenes=[
+    ["Opening","Introduce the main character, location and atmosphere."],
+    ["Discovery","Reveal the central mystery, opportunity or problem."],
+    ["Conflict","Show the main character facing a difficult challenge."],
+    ["Turning Point","Introduce an unexpected event that changes the story."],
+    ["Climax","Bring the main conflict to its dramatic conclusion."],
+    ["Ending","Deliver an emotional conclusion or suspenseful cliffhanger."]
+  ];
+
+  currentPlan="ZAMKAZY AI STUDIO - PRODUCTION PLAN\n\n"+
+    "STORY IDEA: "+idea+"\n"+
+    "FORMAT: "+format+"\n"+
+    "DURATION: "+duration+"\n"+
+    "VISUAL STYLE: "+style+"\n\n"+
+    scenes.map((s,i)=>
+      "SCENE "+(i+1)+": "+s[0]+"\n"+
+      s[1]+"\nStory reference: "+idea
+    ).join("\n\n");
+
+  document.getElementById("output").innerHTML=
+    "<p><b>Story concept:</b> "+escapeHTML(idea)+"</p>"+
+    "<p><b>Format:</b> "+format+" | <b>Length:</b> "+duration+
+    "</p><p><b>Visual style:</b> "+escapeHTML(style)+"</p>"+
+    scenes.map((s,i)=>
+      '<div class="scene"><h4>Scene '+(i+1)+': '+s[0]+
+      '</h4><p>'+s[1]+'</p><small>Developed from your story idea.</small></div>'
+    ).join("");
+
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.scrollIntoView({behavior:"smooth"});
+}
+
+function escapeHTML(value){
+  return value.replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function copyPlan(){
+  if(!currentPlan)return;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(currentPlan)
+      .then(()=>alert("Production plan copied!"))
+      .catch(()=>alert("Please select and copy the plan manually."));
+  }else{
+    alert("Clipboard unavailable in this browser.");
+  }
+}
+</script>
+</body>
+</html>
